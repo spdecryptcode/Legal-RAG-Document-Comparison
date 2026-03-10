@@ -1,0 +1,6 @@
+aws_region       = "us-east-1"
+environment      = "production"
+instance_type    = "g5.2xlarge"
+key_pair_name    = "legalrag-prod"
+ebs_volume_size  = 500
+allowed_ssh_cidrs = ["YOUR_IP/32"]

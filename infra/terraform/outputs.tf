@@ -1,0 +1,29 @@
+output "instance_id" {
+  description = "EC2 instance ID"
+  value       = aws_instance.app.id
+}
+
+output "public_ip" {
+  description = "Elastic IP address"
+  value       = aws_eip.app.public_ip
+}
+
+output "public_dns" {
+  description = "Public DNS name"
+  value       = aws_eip.app.public_dns
+}
+
+output "ssh_command" {
+  description = "SSH command to connect"
+  value       = "ssh -i ~/.ssh/${var.key_pair_name}.pem ec2-user@${aws_eip.app.public_ip}"
+}
+
+output "app_url" {
+  description = "Application URL"
+  value       = "http://${aws_eip.app.public_ip}"
+}
+
+output "vpc_id" {
+  description = "VPC ID"
+  value       = aws_vpc.main.id
+}

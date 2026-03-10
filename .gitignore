@@ -1,0 +1,169 @@
+# =============================================================================
+# Legal RAG System — .gitignore
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Python
+# -----------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.eggs/
+dist/
+build/
+MANIFEST
+wheels/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# -----------------------------------------------------------------------------
+# Environment & secrets
+# -----------------------------------------------------------------------------
+.env
+.env.local
+.env.*.local
+.env.production
+.env.staging
+*.pem
+*.key
+*.crt
+secrets/
+
+# -----------------------------------------------------------------------------
+# Data directories (large / generated at runtime)
+# -----------------------------------------------------------------------------
+data/uploads/*
+data/processed/*
+data/exports/*
+data/models/*
+data/backups/*
+data/qdrant_storage/*
+!data/uploads/.gitkeep
+!data/processed/.gitkeep
+!data/exports/.gitkeep
+!data/models/.gitkeep
+!data/backups/.gitkeep
+
+# Backend data directories
+backend/data/uploads/*
+backend/data/exports/*
+!backend/data/uploads/.gitkeep
+!backend/data/exports/.gitkeep
+
+# Snapshots / temp uploads
+snapshots/tmp/*
+!snapshots/tmp/.gitkeep
+
+# Sample contract outputs (large JSON)
+sample_contracts/files/
+sample_contracts/results/
+
+# -----------------------------------------------------------------------------
+# Docker volumes
+# -----------------------------------------------------------------------------
+docker/postgres-data/
+docker/redis-data/
+docker/qdrant-data/
+docker/minio-data/
+
+# -----------------------------------------------------------------------------
+# Logs
+# -----------------------------------------------------------------------------
+logs/
+*.log
+*.log.*
+
+# -----------------------------------------------------------------------------
+# Testing & coverage
+# -----------------------------------------------------------------------------
+.pytest_cache/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.coveragerc
+
+# -----------------------------------------------------------------------------
+# Type checking & linting
+# -----------------------------------------------------------------------------
+.mypy_cache/
+.ruff_cache/
+.dmypy.json
+dmypy.json
+
+# -----------------------------------------------------------------------------
+# Node / Frontend
+# -----------------------------------------------------------------------------
+frontend/node_modules/
+frontend/dist/
+frontend/.cache/
+frontend/.parcel-cache/
+frontend/.vite/
+node_modules/
+
+# -----------------------------------------------------------------------------
+# Terraform
+# -----------------------------------------------------------------------------
+infra/.terraform/
+infra/.terraform.lock.hcl
+infra/*.tfstate
+infra/*.tfstate.backup
+infra/*.tfplan
+infra/terraform.tfvars
+infra/**/*.tfvars
+!infra/terraform.tfvars.example
+
+# -----------------------------------------------------------------------------
+# IDE & editor
+# -----------------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.sublime-project
+*.sublime-workspace
+.fleet/
+
+# -----------------------------------------------------------------------------
+# OS
+# -----------------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# -----------------------------------------------------------------------------
+# Misc
+# -----------------------------------------------------------------------------
+*.bak
+*.tmp
+*.orig
+
+# Alembic (auto-generated __pycache__ inside versions)
+backend/alembic/versions/__pycache__/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Model files (downloaded at runtime — do not commit)
+*.onnx
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.gguf

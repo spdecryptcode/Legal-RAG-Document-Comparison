@@ -1,0 +1,7 @@
+storage:
+  storage_path: /Users/taranjotkaur/Downloads/legal_RAG/data/qdrant_storage
+
+service:
+  host: 0.0.0.0
+  http_port: 6333
+  grpc_port: 6334
